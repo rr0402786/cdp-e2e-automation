@@ -1,0 +1,56 @@
+{
+  "individual": {
+    "title": "Marshal of the Royal Air Force",
+    "foreNames": [
+      "Johny",
+      "Percivala",
+      "Ferretya"
+    ],
+    "initials": [
+      "J",
+      "P",
+      "F",
+      "",
+      ""
+    ],
+    "lastName": "Smith",
+    "generationSuffix": "Junior",
+    "suffixTitle": "BSc",
+    "salutation": "Mr",
+    "gender": "MALE",
+    "birthDate": "1970-05-01",
+    "maritalStatus": "COMMON_LAW"
+  },
+  "telephoneNumber": [
+    {
+      "countryPhoneCode": "+44",
+      "phoneType": "RESIDENTIAL",
+      "deviceType": "FIXED_VOICE",
+      "extensionNumber": "123456",
+      "phoneNumber": "01371000018",
+      "startDate": "2015-01-05"
+    }
+  ],
+  "electronicAddress": [
+    {
+      "address": "Tunikorg_personal@testingData.net",
+      "electronicPartyAddressType": "BUSINESS",
+      "electronicAddressType": "EMAIL"
+    }
+  ],
+  "postalAddress": [
+    {
+      "startDate": "2017-01-01",
+      "addressLines": [
+        "39 Cote Lane",
+        "Farsley",
+        "PUDSEY"
+      ],
+      "postCode": "LS28 5ED",
+      "endDate": null,
+      "addressCareOfName": "Jose",
+      "specialMailingCode": "NONE",
+      "postalAddressType": "RESIDENTIAL"
+    }
+  ]
+}
