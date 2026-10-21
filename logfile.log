@@ -1,363 +1,509 @@
-2026-10-19 11:37:31,422 DEBUG [Log] BaseConfigFileReader 
-2026-10-19 11:37:31,425 DEBUG [Log] ConfigFileReader 
-2026-10-19 11:37:31,425 DEBUG [Log] Restful API Test 
-2026-10-19 11:37:32,796 DEBUG [BasicClientConnectionManager] Get connection for route {s}->https://customer-api-sit.ia.lloydsbanking.cloud:443 
-2026-10-19 11:37:32,825 DEBUG [DefaultClientConnectionOperator] Connecting to customer-api-sit.ia.lloydsbanking.cloud:443 
-2026-10-19 11:37:33,112 DEBUG [RequestAddCookies] CookieSpec selected: ignoreCookies 
-2026-10-19 11:37:33,112 DEBUG [RequestAuthCache] Auth cache not set in the context 
-2026-10-19 11:37:33,112 DEBUG [RequestTargetAuthentication] Target auth state: UNCHALLENGED 
-2026-10-19 11:37:33,112 DEBUG [RequestProxyAuthentication] Proxy auth state: UNCHALLENGED 
-2026-10-19 11:37:33,112 DEBUG [DefaultHttpClient] Attempt 1 to execute request 
-2026-10-19 11:37:33,112 DEBUG [DefaultClientConnection] Sending request: POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-outlet-id-type: OU_ID[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-application-id: 423[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Accept: application/json[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-IBM-client-secret: aI6wX3dK4dI2mU0mA5hG0xM8hK1kJ1aT3nJ8rB5uC2iW6kY0aC[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-outlet-id: 61539[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-user-id: PA664091[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-user-id-type: 010[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-lbg-consent-level: 1[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "x-IBM-client-id: dd8023b6-d443-414c-8c31-b1902b0a4566[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Content-Type: application/json[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Content-Length: 1234[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Host: customer-api-sit.ia.lloydsbanking.cloud[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Connection: Keep-Alive[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2)[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "Accept-Encoding: gzip,deflate[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [wire]  >> "[\r][\n]" 
-2026-10-19 11:37:33,112 DEBUG [headers] >> POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-outlet-id-type: OU_ID 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-application-id: 423 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Accept: application/json 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-IBM-client-secret: aI6wX3dK4dI2mU0mA5hG0xM8hK1kJ1aT3nJ8rB5uC2iW6kY0aC 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-outlet-id: 61539 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-user-id: PA664091 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-user-id-type: 010 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-lbg-consent-level: 1 
-2026-10-19 11:37:33,112 DEBUG [headers] >> x-IBM-client-id: dd8023b6-d443-414c-8c31-b1902b0a4566 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Content-Type: application/json 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Content-Length: 1234 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Host: customer-api-sit.ia.lloydsbanking.cloud 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Connection: Keep-Alive 
-2026-10-19 11:37:33,112 DEBUG [headers] >> User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2) 
-2026-10-19 11:37:33,112 DEBUG [headers] >> Accept-Encoding: gzip,deflate 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "{[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "  "individual": {[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "    "title": "Marshal of the Royal Air Force",[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "    "foreNames": [[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "      "Johny",[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "      "Percivala",[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "      "Ferretya"[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "    ],[\r][\n]" 
-2026-10-19 11:37:33,119 DEBUG [wire]  >> "    "initials": [[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "J",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "P",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "F",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      ""[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    ],[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "lastName": "Smith",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "generationSuffix": "Junior",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "suffixTitle": "BSc",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "salutation": "Mr",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "gender": "MALE",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "birthDate": "1970-05-01",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    "maritalStatus": "COMMON_LAW"[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  },[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  "telephoneNumber": [[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    {[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "countryPhoneCode": "+44",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "phoneType": "RESIDENTIAL",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "deviceType": "FIXED_VOICE",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "extensionNumber": "123456",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "phoneNumber": "01371000018",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "startDate": "2015-01-05"[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    }[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  ],[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  "electronicAddress": [[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    {[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "address": "Tunikorg_personal@testingData.net",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "electronicPartyAddressType": "BUSINESS",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "electronicAddressType": "EMAIL"[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    }[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  ],[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  "postalAddress": [[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    {[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "startDate": "2017-01-01",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "addressLines": [[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "        "39 Cote Lane",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "        "Farsley",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "        "PUDSEY"[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      ],[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "postCode": "LS28 5ED",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "endDate": null,[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "addressCareOfName": "Jose",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "specialMailingCode": "NONE",[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "      "postalAddressType": "RESIDENTIAL"[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "    }[\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "  ][\r][\n]" 
-2026-10-19 11:37:33,120 DEBUG [wire]  >> "}" 
-2026-10-19 11:37:34,384 DEBUG [wire]  << "HTTP/1.1 201 Created[\r][\n]" 
-2026-10-19 11:37:34,386 DEBUG [wire]  << "x-powered-by: Servlet/4.0[\r][\n]" 
-2026-10-19 11:37:34,386 DEBUG [wire]  << "content-type: application/json[\r][\n]" 
-2026-10-19 11:37:34,386 DEBUG [wire]  << "x-content-type-options: nosniff[\r][\n]" 
-2026-10-19 11:37:34,386 DEBUG [wire]  << "x-xss-protection: 1; mode=block[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "cache-control: no-cache, no-store, max-age=0, must-revalidate[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "pragma: no-cache[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "expires: 0[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "strict-transport-security: max-age=31536000 ; includeSubDomains[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "x-frame-options: DENY[\r][\n]" 
-2026-10-19 11:37:34,387 DEBUG [wire]  << "content-language: en-US[\r][\n]" 
-2026-10-19 11:37:34,388 DEBUG [wire]  << "date: Mon, 19 Oct 2026 10:37:34 GMT[\r][\n]" 
-2026-10-19 11:37:34,388 DEBUG [wire]  << "x-envoy-upstream-service-time: 1239[\r][\n]" 
-2026-10-19 11:37:34,388 DEBUG [wire]  << "server: istio-envoy[\r][\n]" 
-2026-10-19 11:37:34,388 DEBUG [wire]  << "transfer-encoding: chunked[\r][\n]" 
-2026-10-19 11:37:34,388 DEBUG [wire]  << "[\r][\n]" 
-2026-10-19 11:37:34,389 DEBUG [DefaultClientConnection] Receiving response: HTTP/1.1 201 Created 
-2026-10-19 11:37:34,389 DEBUG [headers] << HTTP/1.1 201 Created 
-2026-10-19 11:37:34,389 DEBUG [headers] << x-powered-by: Servlet/4.0 
-2026-10-19 11:37:34,389 DEBUG [headers] << content-type: application/json 
-2026-10-19 11:37:34,389 DEBUG [headers] << x-content-type-options: nosniff 
-2026-10-19 11:37:34,389 DEBUG [headers] << x-xss-protection: 1; mode=block 
-2026-10-19 11:37:34,389 DEBUG [headers] << cache-control: no-cache, no-store, max-age=0, must-revalidate 
-2026-10-19 11:37:34,389 DEBUG [headers] << pragma: no-cache 
-2026-10-19 11:37:34,389 DEBUG [headers] << expires: 0 
-2026-10-19 11:37:34,389 DEBUG [headers] << strict-transport-security: max-age=31536000 ; includeSubDomains 
-2026-10-19 11:37:34,389 DEBUG [headers] << x-frame-options: DENY 
-2026-10-19 11:37:34,389 DEBUG [headers] << content-language: en-US 
-2026-10-19 11:37:34,389 DEBUG [headers] << date: Mon, 19 Oct 2026 10:37:34 GMT 
-2026-10-19 11:37:34,389 DEBUG [headers] << x-envoy-upstream-service-time: 1239 
-2026-10-19 11:37:34,389 DEBUG [headers] << server: istio-envoy 
-2026-10-19 11:37:34,389 DEBUG [headers] << transfer-encoding: chunked 
-2026-10-19 11:37:34,395 DEBUG [DefaultHttpClient] Connection can be kept alive indefinitely 
-2026-10-19 11:37:34,403 DEBUG [RestAssuredHttpBuilder] Parsing response as: application/json 
-2026-10-19 11:37:34,403 DEBUG [RestAssuredHttpBuilder] Parsed data to instance of: class org.apache.http.conn.EofSensorInputStream 
-2026-10-19 11:37:34,444 DEBUG [wire]  << "10[\r][\n]" 
-2026-10-19 11:37:34,444 DEBUG [wire]  << "{"id":372632509}" 
-2026-10-19 11:37:34,444 DEBUG [wire]  << "[\r][\n]" 
-2026-10-19 11:37:34,444 DEBUG [wire]  << "0[\r][\n]" 
-2026-10-19 11:37:34,444 DEBUG [wire]  << "[\r][\n]" 
-2026-10-19 11:37:34,444 DEBUG [BasicClientConnectionManager] Releasing connection org.apache.http.impl.conn.ManagedClientConnectionImpl@2135100 
-2026-10-19 11:37:34,444 DEBUG [BasicClientConnectionManager] Connection can be kept alive indefinitely 
-2026-10-19 11:37:34,988 DEBUG [Log] getEnableXray 
-2026-10-19 11:37:34,988 DEBUG [Log] getURIPortNumber 
-2026-10-19 11:37:34,988 DEBUG [Log] getURIBasePath 
-2026-10-19 11:37:34,988 DEBUG [Log] getApiURI 
-2026-10-19 11:37:34,988 DEBUG [Log] getAcceptInsecureCerts 
-2026-10-19 11:37:34,988 DEBUG [Log] getReportType 
-2026-10-19 11:37:34,988 DEBUG [Log] getXrayProjectKey 
-2026-10-19 11:37:35,231 DEBUG [cache] Couldn't find template in cache for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,231 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,231 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en.ftl"): Not found 
-2026-10-19 11:37:35,231 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa.ftl"): Found 
-2026-10-19 11:37:35,231 DEBUG [cache] Loading template for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/spark.spa.ftl" 
-2026-10-19 11:37:35,273 DEBUG [cache] Couldn't find template in cache for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,273 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,273 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en.ftl"): Not found 
-2026-10-19 11:37:35,273 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables.ftl"): Found 
-2026-10-19 11:37:35,273 DEBUG [cache] Loading template for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-variables.ftl" 
-2026-10-19 11:37:35,320 DEBUG [cache] Couldn't find template in cache for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,320 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,320 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en.ftl"): Not found 
-2026-10-19 11:37:35,320 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros.ftl"): Found 
-2026-10-19 11:37:35,320 DEBUG [cache] Loading template for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-macros.ftl" 
-2026-10-19 11:37:35,325 DEBUG [cache] Couldn't find template in cache for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,325 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,325 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en.ftl"): Not found 
-2026-10-19 11:37:35,325 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes.ftl"): Found 
-2026-10-19 11:37:35,325 DEBUG [cache] Loading template for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attributes.ftl" 
-2026-10-19 11:37:35,325 DEBUG [cache] Couldn't find template in cache for "spark/macros/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,325 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,330 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en.ftl"): Not found 
-2026-10-19 11:37:35,330 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log.ftl"): Found 
-2026-10-19 11:37:35,330 DEBUG [cache] Loading template for "spark/macros/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/log.ftl" 
-2026-10-19 11:37:35,330 DEBUG [cache] Couldn't find template in cache for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,330 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,330 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en.ftl"): Not found 
-2026-10-19 11:37:35,330 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes.ftl"): Found 
-2026-10-19 11:37:35,330 DEBUG [cache] Loading template for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/recurse_nodes.ftl" 
-2026-10-19 11:37:35,334 DEBUG [cache] "spark/macros/log.ftl"("en_GB", UTF-8, parsed) cached copy not yet stale; using cached. 
-2026-10-19 11:37:35,334 DEBUG [cache] Couldn't find template in cache for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common.ftl"): Found 
-2026-10-19 11:37:35,334 DEBUG [cache] Loading template for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attr-common.ftl" 
-2026-10-19 11:37:35,334 DEBUG [cache] Couldn't find template in cache for "spark/partials/head.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head.ftl"): Found 
-2026-10-19 11:37:35,334 DEBUG [cache] Loading template for "spark/partials/head.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/head.ftl" 
-2026-10-19 11:37:35,334 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css.ftl"): Found 
-2026-10-19 11:37:35,334 DEBUG [cache] Loading template for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-css.ftl" 
-2026-10-19 11:37:35,334 DEBUG [cache] Couldn't find template in cache for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar.ftl"): Found 
-2026-10-19 11:37:35,334 DEBUG [cache] Loading template for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/navbar.ftl" 
-2026-10-19 11:37:35,334 DEBUG [cache] Couldn't find template in cache for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en.ftl"): Not found 
-2026-10-19 11:37:35,334 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav.ftl"): Found 
-2026-10-19 11:37:35,334 DEBUG [cache] Loading template for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/sidenav.ftl" 
-2026-10-19 11:37:35,349 DEBUG [cache] Couldn't find template in cache for "spark/partials/test.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,349 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,349 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en.ftl"): Not found 
-2026-10-19 11:37:35,349 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test.ftl"): Found 
-2026-10-19 11:37:35,349 DEBUG [cache] Loading template for "spark/partials/test.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/test.ftl" 
-2026-10-19 11:37:35,372 DEBUG [cache] Couldn't find template in cache for "spark/partials/bdd-content.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,372 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,372 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content_en.ftl"): Not found 
-2026-10-19 11:37:35,372 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content.ftl"): Found 
-2026-10-19 11:37:35,372 DEBUG [cache] Loading template for "spark/partials/bdd-content.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/bdd-content.ftl" 
-2026-10-19 11:37:35,384 DEBUG [cache] Couldn't find template in cache for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,384 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,384 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en.ftl"): Not found 
-2026-10-19 11:37:35,384 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard.ftl"): Found 
-2026-10-19 11:37:35,384 DEBUG [cache] Loading template for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/dashboard.ftl" 
-2026-10-19 11:37:35,412 DEBUG [DefaultClientConnection] Connection 0.0.0.0:58159<->100.65.0.12:443 closed 
-2026-10-19 11:37:35,412 DEBUG [cache] Couldn't find template in cache for "spark/partials/category.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,412 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,416 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en.ftl"): Not found 
-2026-10-19 11:37:35,416 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category.ftl"): Found 
-2026-10-19 11:37:35,416 DEBUG [cache] Loading template for "spark/partials/category.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/category.ftl" 
-2026-10-19 11:37:35,417 DEBUG [cache] Couldn't find template in cache for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception.ftl"): Found 
-2026-10-19 11:37:35,417 DEBUG [cache] Loading template for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/exception.ftl" 
-2026-10-19 11:37:35,417 DEBUG [cache] Couldn't find template in cache for "spark/partials/author.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author.ftl"): Found 
-2026-10-19 11:37:35,417 DEBUG [cache] Loading template for "spark/partials/author.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/author.ftl" 
-2026-10-19 11:37:35,417 DEBUG [cache] Couldn't find template in cache for "spark/partials/device.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device.ftl"): Found 
-2026-10-19 11:37:35,417 DEBUG [cache] Loading template for "spark/partials/device.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/device.ftl" 
-2026-10-19 11:37:35,417 DEBUG [cache] Couldn't find template in cache for "spark/partials/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en.ftl"): Not found 
-2026-10-19 11:37:35,417 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log.ftl"): Found 
-2026-10-19 11:37:35,417 DEBUG [cache] Loading template for "spark/partials/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/log.ftl" 
-2026-10-19 11:37:35,422 DEBUG [cache] Couldn't find template in cache for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,422 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,422 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en.ftl"): Not found 
-2026-10-19 11:37:35,423 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts.ftl"): Found 
-2026-10-19 11:37:35,423 DEBUG [cache] Loading template for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/scripts.ftl" 
-2026-10-19 11:37:35,423 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,423 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,423 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en.ftl"): Not found 
-2026-10-19 11:37:35,423 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js.ftl"): Found 
-2026-10-19 11:37:35,423 DEBUG [cache] Loading template for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-js.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/spark.spa.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-variables.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-macros.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attributes.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "spark/macros/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "spark/macros/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/log.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/recurse_nodes.ftl" 
-2026-10-19 11:37:35,554 DEBUG [cache] "spark/macros/log.ftl"("en_GB", UTF-8, parsed) cached copy not yet stale; using cached. 
-2026-10-19 11:37:35,554 DEBUG [cache] Couldn't find template in cache for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en.ftl"): Not found 
-2026-10-19 11:37:35,554 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common.ftl"): Found 
-2026-10-19 11:37:35,554 DEBUG [cache] Loading template for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attr-common.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/head.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/head.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/head.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-css.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/navbar.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/sidenav.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/test.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/test.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/test.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/standard-content.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/standard-content.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/standard-content.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/exception.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/category.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/category.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/category.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/device.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en.ftl"): Not found 
-2026-10-19 11:37:35,569 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device.ftl"): Found 
-2026-10-19 11:37:35,569 DEBUG [cache] Loading template for "spark/partials/device.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/device.ftl" 
-2026-10-19 11:37:35,569 DEBUG [cache] Couldn't find template in cache for "spark/partials/author.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author.ftl"): Found 
-2026-10-19 11:37:35,585 DEBUG [cache] Loading template for "spark/partials/author.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/author.ftl" 
-2026-10-19 11:37:35,585 DEBUG [cache] Couldn't find template in cache for "spark/partials/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log.ftl"): Found 
-2026-10-19 11:37:35,585 DEBUG [cache] Loading template for "spark/partials/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/log.ftl" 
-2026-10-19 11:37:35,585 DEBUG [cache] Couldn't find template in cache for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en.ftl"): Not found 
-2026-10-19 11:37:35,585 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard.ftl"): Found 
-2026-10-19 11:37:35,585 DEBUG [cache] Loading template for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/dashboard.ftl" 
-2026-10-19 11:37:35,592 DEBUG [cache] Couldn't find template in cache for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,592 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,592 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en.ftl"): Not found 
-2026-10-19 11:37:35,592 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts.ftl"): Found 
-2026-10-19 11:37:35,592 DEBUG [cache] Loading template for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/scripts.ftl" 
-2026-10-19 11:37:35,595 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed); will try to load it. 
-2026-10-19 11:37:35,595 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en_GB.ftl"): Not found 
-2026-10-19 11:37:35,595 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en.ftl"): Not found 
-2026-10-19 11:37:35,596 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js.ftl"): Found 
-2026-10-19 11:37:35,596 DEBUG [cache] Loading template for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-js.ftl" 
-2026-10-19 11:37:35,630 DEBUG [Log] getEnableXray 
+2026-10-21 09:19:40,059 DEBUG [Log] BaseConfigFileReader 
+2026-10-21 09:19:40,059 DEBUG [Log] ConfigFileReader 
+2026-10-21 09:19:40,064 DEBUG [Log] Restful API Test 
+2026-10-21 09:19:41,533 DEBUG [BasicClientConnectionManager] Get connection for route {s}->https://customer-api-sit.ia.lloydsbanking.cloud:443 
+2026-10-21 09:19:41,555 DEBUG [DefaultClientConnectionOperator] Connecting to customer-api-sit.ia.lloydsbanking.cloud:443 
+2026-10-21 09:19:41,741 DEBUG [RequestAddCookies] CookieSpec selected: ignoreCookies 
+2026-10-21 09:19:41,743 DEBUG [RequestAuthCache] Auth cache not set in the context 
+2026-10-21 09:19:41,743 DEBUG [RequestTargetAuthentication] Target auth state: UNCHALLENGED 
+2026-10-21 09:19:41,743 DEBUG [RequestProxyAuthentication] Proxy auth state: UNCHALLENGED 
+2026-10-21 09:19:41,743 DEBUG [DefaultHttpClient] Attempt 1 to execute request 
+2026-10-21 09:19:41,744 DEBUG [DefaultClientConnection] Sending request: POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "x-lbg-outlet-id-type: OU_ID[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "x-lbg-application-id: 423[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "Accept: application/json[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "x-IBM-client-secret: aI6wX3dK4dI2mU0mA5hG0xM8hK1kJ1aT3nJ8rB5uC2iW6kY0aC[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "x-lbg-outlet-id: 61539[\r][\n]" 
+2026-10-21 09:19:41,744 DEBUG [wire]  >> "x-lbg-user-id: PA664091[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "x-lbg-user-id-type: 010[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "x-lbg-consent-level: 1[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "x-IBM-client-id: dd8023b6-d443-414c-8c31-b1902b0a4566[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "Content-Type: application/json[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "Content-Length: 1234[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "Host: customer-api-sit.ia.lloydsbanking.cloud[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "Connection: Keep-Alive[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2)[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "Accept-Encoding: gzip,deflate[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [wire]  >> "[\r][\n]" 
+2026-10-21 09:19:41,745 DEBUG [headers] >> POST /sit05/cds-cap-party-web/v2/individuals HTTP/1.1 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-outlet-id-type: OU_ID 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-application-id: 423 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Accept: application/json 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-IBM-client-secret: aI6wX3dK4dI2mU0mA5hG0xM8hK1kJ1aT3nJ8rB5uC2iW6kY0aC 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-outlet-id: 61539 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-user-id: PA664091 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-user-id-type: 010 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-lbg-consent-level: 1 
+2026-10-21 09:19:41,745 DEBUG [headers] >> x-IBM-client-id: dd8023b6-d443-414c-8c31-b1902b0a4566 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Content-Type: application/json 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Content-Length: 1234 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Host: customer-api-sit.ia.lloydsbanking.cloud 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Connection: Keep-Alive 
+2026-10-21 09:19:41,745 DEBUG [headers] >> User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2) 
+2026-10-21 09:19:41,745 DEBUG [headers] >> Accept-Encoding: gzip,deflate 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "{[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "  "individual": {[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "title": "Marshal of the Royal Air Force",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "foreNames": [[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "Johny",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "Percivala",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "Ferretya"[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    ],[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "initials": [[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "J",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "P",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "F",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      ""[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    ],[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "lastName": "Smith",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "generationSuffix": "Junior",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "suffixTitle": "BSc",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "salutation": "Mr",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "gender": "MALE",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "birthDate": "1970-05-01",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    "maritalStatus": "COMMON_LAW"[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "  },[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "  "telephoneNumber": [[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "    {[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "countryPhoneCode": "+44",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "phoneType": "RESIDENTIAL",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "deviceType": "FIXED_VOICE",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "extensionNumber": "123456",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "phoneNumber": "01371000018",[\r][\n]" 
+2026-10-21 09:19:41,747 DEBUG [wire]  >> "      "startDate": "2015-01-05"[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "    }[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "  ],[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "  "electronicAddress": [[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "    {[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "address": "Tunikorg_personal@testingData.net",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "electronicPartyAddressType": "BUSINESS",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "electronicAddressType": "EMAIL"[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "    }[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "  ],[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "  "postalAddress": [[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "    {[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "startDate": "2017-01-01",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "addressLines": [[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "        "39 Cote Lane",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "        "Farsley",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "        "PUDSEY"[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      ],[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "postCode": "LS28 5ED",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "endDate": null,[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "addressCareOfName": "Jose",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "specialMailingCode": "NONE",[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "      "postalAddressType": "RESIDENTIAL"[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "    }[\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "  ][\r][\n]" 
+2026-10-21 09:19:41,748 DEBUG [wire]  >> "}" 
+2026-10-21 09:19:44,507 DEBUG [wire]  << "HTTP/1.1 201 Created[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "x-powered-by: Servlet/4.0[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "content-type: application/json[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "x-content-type-options: nosniff[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "x-xss-protection: 1; mode=block[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "cache-control: no-cache, no-store, max-age=0, must-revalidate[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "pragma: no-cache[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "expires: 0[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "strict-transport-security: max-age=31536000 ; includeSubDomains[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "x-frame-options: DENY[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "content-language: en-US[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "date: Wed, 21 Oct 2026 08:19:44 GMT[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "x-envoy-upstream-service-time: 2748[\r][\n]" 
+2026-10-21 09:19:44,509 DEBUG [wire]  << "server: istio-envoy[\r][\n]" 
+2026-10-21 09:19:44,510 DEBUG [wire]  << "transfer-encoding: chunked[\r][\n]" 
+2026-10-21 09:19:44,510 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:44,510 DEBUG [DefaultClientConnection] Receiving response: HTTP/1.1 201 Created 
+2026-10-21 09:19:44,510 DEBUG [headers] << HTTP/1.1 201 Created 
+2026-10-21 09:19:44,510 DEBUG [headers] << x-powered-by: Servlet/4.0 
+2026-10-21 09:19:44,510 DEBUG [headers] << content-type: application/json 
+2026-10-21 09:19:44,510 DEBUG [headers] << x-content-type-options: nosniff 
+2026-10-21 09:19:44,510 DEBUG [headers] << x-xss-protection: 1; mode=block 
+2026-10-21 09:19:44,510 DEBUG [headers] << cache-control: no-cache, no-store, max-age=0, must-revalidate 
+2026-10-21 09:19:44,510 DEBUG [headers] << pragma: no-cache 
+2026-10-21 09:19:44,510 DEBUG [headers] << expires: 0 
+2026-10-21 09:19:44,510 DEBUG [headers] << strict-transport-security: max-age=31536000 ; includeSubDomains 
+2026-10-21 09:19:44,510 DEBUG [headers] << x-frame-options: DENY 
+2026-10-21 09:19:44,510 DEBUG [headers] << content-language: en-US 
+2026-10-21 09:19:44,510 DEBUG [headers] << date: Wed, 21 Oct 2026 08:19:44 GMT 
+2026-10-21 09:19:44,510 DEBUG [headers] << x-envoy-upstream-service-time: 2748 
+2026-10-21 09:19:44,510 DEBUG [headers] << server: istio-envoy 
+2026-10-21 09:19:44,511 DEBUG [headers] << transfer-encoding: chunked 
+2026-10-21 09:19:44,516 DEBUG [DefaultHttpClient] Connection can be kept alive indefinitely 
+2026-10-21 09:19:44,522 DEBUG [RestAssuredHttpBuilder] Parsing response as: application/json 
+2026-10-21 09:19:44,522 DEBUG [RestAssuredHttpBuilder] Parsed data to instance of: class org.apache.http.conn.EofSensorInputStream 
+2026-10-21 09:19:44,554 DEBUG [wire]  << "f[\r][\n]" 
+2026-10-21 09:19:44,554 DEBUG [wire]  << "{"id":91230248}" 
+2026-10-21 09:19:44,555 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:44,555 DEBUG [wire]  << "0[\r][\n]" 
+2026-10-21 09:19:44,555 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:44,555 DEBUG [BasicClientConnectionManager] Releasing connection org.apache.http.impl.conn.ManagedClientConnectionImpl@5f07a142 
+2026-10-21 09:19:44,555 DEBUG [BasicClientConnectionManager] Connection can be kept alive indefinitely 
+2026-10-21 09:19:45,187 DEBUG [BasicClientConnectionManager] Get connection for route {s}->https://eny-apgi01-euwe2.dmz-int.oncp.group:443 
+2026-10-21 09:19:45,199 DEBUG [DefaultClientConnectionOperator] Connecting to eny-apgi01-euwe2.dmz-int.oncp.group:443 
+2026-10-21 09:19:45,266 DEBUG [RequestAddCookies] CookieSpec selected: ignoreCookies 
+2026-10-21 09:19:45,266 DEBUG [RequestAuthCache] Auth cache not set in the context 
+2026-10-21 09:19:45,266 DEBUG [RequestTargetAuthentication] Target auth state: UNCHALLENGED 
+2026-10-21 09:19:45,266 DEBUG [RequestProxyAuthentication] Proxy auth state: UNCHALLENGED 
+2026-10-21 09:19:45,266 DEBUG [DefaultHttpClient] Attempt 1 to execute request 
+2026-10-21 09:19:45,266 DEBUG [DefaultClientConnection] Sending request: GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "Content-Type: application/json[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "x-lbg-client-id: AyDcGzvJdMiJRx3hnwIvGVgskQrmBCJvkGWdBkUwTwZ1GKbU[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "x-lbg-brand: LTB[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "Accept: application/json[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "x-lbg-org: LBG[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "x-lbg-client-secret: py6ZQf1heUwUFl48mJbnieDQgP12uk8djwBIAYXFK7bPFXs403ixDCkRHORsfZ59[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "Host: eny-apgi01-euwe2.dmz-int.oncp.group[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "Connection: Keep-Alive[\r][\n]" 
+2026-10-21 09:19:45,266 DEBUG [wire]  >> "User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2)[\r][\n]" 
+2026-10-21 09:19:45,267 DEBUG [wire]  >> "Accept-Encoding: gzip,deflate[\r][\n]" 
+2026-10-21 09:19:45,267 DEBUG [wire]  >> "[\r][\n]" 
+2026-10-21 09:19:45,267 DEBUG [headers] >> GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1 
+2026-10-21 09:19:45,267 DEBUG [headers] >> Content-Type: application/json 
+2026-10-21 09:19:45,267 DEBUG [headers] >> x-lbg-client-id: AyDcGzvJdMiJRx3hnwIvGVgskQrmBCJvkGWdBkUwTwZ1GKbU 
+2026-10-21 09:19:45,267 DEBUG [headers] >> x-lbg-brand: LTB 
+2026-10-21 09:19:45,267 DEBUG [headers] >> Accept: application/json 
+2026-10-21 09:19:45,267 DEBUG [headers] >> x-lbg-org: LBG 
+2026-10-21 09:19:45,267 DEBUG [headers] >> x-lbg-client-secret: py6ZQf1heUwUFl48mJbnieDQgP12uk8djwBIAYXFK7bPFXs403ixDCkRHORsfZ59 
+2026-10-21 09:19:45,267 DEBUG [headers] >> Host: eny-apgi01-euwe2.dmz-int.oncp.group 
+2026-10-21 09:19:45,267 DEBUG [headers] >> Connection: Keep-Alive 
+2026-10-21 09:19:45,267 DEBUG [headers] >> User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2) 
+2026-10-21 09:19:45,267 DEBUG [headers] >> Accept-Encoding: gzip,deflate 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "HTTP/1.1 404 Not Found[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "x-content-type-options: nosniff[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "x-xss-protection: 0[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "cache-control: no-cache, no-store, max-age=0, must-revalidate[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "pragma: no-cache[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "expires: 0[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "strict-transport-security: max-age=31536000 ; includeSubDomains[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "x-frame-options: DENY[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "vary: accept-encoding[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "content-encoding: gzip[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "content-type: application/json[\r][\n]" 
+2026-10-21 09:19:45,510 DEBUG [wire]  << "date: Wed, 21 Oct 2026 08:19:45 GMT[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [wire]  << "x-lbg-txn-correlation-id: d790133d-6a94-4efd-8189-93fa2d7a1afd[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [wire]  << "x-request-id: 5ceac05b-c353-4489-9239-a36b2ef3fa7a[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [wire]  << "via: 1.1 google[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [wire]  << "transfer-encoding: chunked[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:45,511 DEBUG [DefaultClientConnection] Receiving response: HTTP/1.1 404 Not Found 
+2026-10-21 09:19:45,511 DEBUG [headers] << HTTP/1.1 404 Not Found 
+2026-10-21 09:19:45,511 DEBUG [headers] << x-content-type-options: nosniff 
+2026-10-21 09:19:45,511 DEBUG [headers] << x-xss-protection: 0 
+2026-10-21 09:19:45,511 DEBUG [headers] << cache-control: no-cache, no-store, max-age=0, must-revalidate 
+2026-10-21 09:19:45,511 DEBUG [headers] << pragma: no-cache 
+2026-10-21 09:19:45,511 DEBUG [headers] << expires: 0 
+2026-10-21 09:19:45,511 DEBUG [headers] << strict-transport-security: max-age=31536000 ; includeSubDomains 
+2026-10-21 09:19:45,511 DEBUG [headers] << x-frame-options: DENY 
+2026-10-21 09:19:45,511 DEBUG [headers] << vary: accept-encoding 
+2026-10-21 09:19:45,511 DEBUG [headers] << content-encoding: gzip 
+2026-10-21 09:19:45,512 DEBUG [headers] << content-type: application/json 
+2026-10-21 09:19:45,512 DEBUG [headers] << date: Wed, 21 Oct 2026 08:19:45 GMT 
+2026-10-21 09:19:45,512 DEBUG [headers] << x-lbg-txn-correlation-id: d790133d-6a94-4efd-8189-93fa2d7a1afd 
+2026-10-21 09:19:45,512 DEBUG [headers] << x-request-id: 5ceac05b-c353-4489-9239-a36b2ef3fa7a 
+2026-10-21 09:19:45,512 DEBUG [headers] << via: 1.1 google 
+2026-10-21 09:19:45,512 DEBUG [headers] << transfer-encoding: chunked 
+2026-10-21 09:19:45,513 DEBUG [DefaultHttpClient] Connection can be kept alive indefinitely 
+2026-10-21 09:19:45,514 DEBUG [RestAssuredHttpBuilder] Parsing response as: application/json 
+2026-10-21 09:19:45,514 DEBUG [wire]  << "77[\r][\n]" 
+2026-10-21 09:19:45,515 DEBUG [wire]  << "[0x1f][0x8b][0x8][0x0][0x0][0x0][0x0][0x0][0x0][0x0]%[0xca]1[0xb]@`[0x10][0x80][0xe1][0xbf][0xa2][0x9b][\r][0x94][0xc9]&[0x19]L[0xf4][0xc9]$}[0x1d][0x8e][0x14][0xdf][0xd5][0x1d]J[0xf2][0xdf][0x91][0xe1][0x9d][0xde][0xe7][0x2][0x12]aQ[0x88][0x9b][0xb]z[0x1e][0x8]b[0xa8]Lj[0x8b][0xb7][0xa4][0xcc]mf[0x8c][0x8d][0x82][0xc8][0x6]![0xf8] [0x84][0xca].[0xfd][0x95][0x90][0xf2].=[0xd5][0xe][0xf][0x9c][0x17][0xec][0x16]z[0xc9]J[0xaa]8}[0xbf]D[0xd9]N[0xcf][0xf1][0xe6][0x8d][0xbc][0xbb][0x1][0xee][0xf6]~[0x0]co[0x98],m[0x0][0x0][0x0]" 
+2026-10-21 09:19:45,515 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:45,515 DEBUG [wire]  << "0[\r][\n]" 
+2026-10-21 09:19:45,515 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:45,516 DEBUG [RestAssuredHttpBuilder] Parsed data to instance of: class org.apache.http.conn.EofSensorInputStream 
+2026-10-21 09:19:50,550 DEBUG [BasicClientConnectionManager] Get connection for route {s}->https://eny-apgi01-euwe2.dmz-int.oncp.group:443 
+2026-10-21 09:19:50,550 DEBUG [DefaultClientConnectionOperator] Connecting to eny-apgi01-euwe2.dmz-int.oncp.group:443 
+2026-10-21 09:19:50,586 DEBUG [RequestAddCookies] CookieSpec selected: ignoreCookies 
+2026-10-21 09:19:50,586 DEBUG [RequestAuthCache] Auth cache not set in the context 
+2026-10-21 09:19:50,586 DEBUG [RequestTargetAuthentication] Target auth state: UNCHALLENGED 
+2026-10-21 09:19:50,586 DEBUG [RequestProxyAuthentication] Proxy auth state: UNCHALLENGED 
+2026-10-21 09:19:50,586 DEBUG [DefaultHttpClient] Attempt 1 to execute request 
+2026-10-21 09:19:50,586 DEBUG [DefaultClientConnection] Sending request: GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1[\r][\n]" 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "Content-Type: application/json[\r][\n]" 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "x-lbg-client-id: AyDcGzvJdMiJRx3hnwIvGVgskQrmBCJvkGWdBkUwTwZ1GKbU[\r][\n]" 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "x-lbg-brand: LTB[\r][\n]" 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "Accept: application/json[\r][\n]" 
+2026-10-21 09:19:50,586 DEBUG [wire]  >> "x-lbg-org: LBG[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "x-lbg-client-secret: py6ZQf1heUwUFl48mJbnieDQgP12uk8djwBIAYXFK7bPFXs403ixDCkRHORsfZ59[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "Host: eny-apgi01-euwe2.dmz-int.oncp.group[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "Connection: Keep-Alive[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2)[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "Accept-Encoding: gzip,deflate[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [wire]  >> "[\r][\n]" 
+2026-10-21 09:19:50,587 DEBUG [headers] >> GET /cdp/v1/party-detail/91230248?internalSysId=99999 HTTP/1.1 
+2026-10-21 09:19:50,587 DEBUG [headers] >> Content-Type: application/json 
+2026-10-21 09:19:50,587 DEBUG [headers] >> x-lbg-client-id: AyDcGzvJdMiJRx3hnwIvGVgskQrmBCJvkGWdBkUwTwZ1GKbU 
+2026-10-21 09:19:50,587 DEBUG [headers] >> x-lbg-brand: LTB 
+2026-10-21 09:19:50,587 DEBUG [headers] >> Accept: application/json 
+2026-10-21 09:19:50,587 DEBUG [headers] >> x-lbg-org: LBG 
+2026-10-21 09:19:50,587 DEBUG [headers] >> x-lbg-client-secret: py6ZQf1heUwUFl48mJbnieDQgP12uk8djwBIAYXFK7bPFXs403ixDCkRHORsfZ59 
+2026-10-21 09:19:50,587 DEBUG [headers] >> Host: eny-apgi01-euwe2.dmz-int.oncp.group 
+2026-10-21 09:19:50,587 DEBUG [headers] >> Connection: Keep-Alive 
+2026-10-21 09:19:50,587 DEBUG [headers] >> User-Agent: Apache-HttpClient/4.5.13 (Java/17.0.2) 
+2026-10-21 09:19:50,587 DEBUG [headers] >> Accept-Encoding: gzip,deflate 
+2026-10-21 09:19:50,726 DEBUG [wire]  << "HTTP/1.1 200 OK[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "x-content-type-options: nosniff[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "x-xss-protection: 0[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "cache-control: no-cache, no-store, max-age=0, must-revalidate[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "pragma: no-cache[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "expires: 0[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "strict-transport-security: max-age=31536000 ; includeSubDomains[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "x-frame-options: DENY[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "vary: accept-encoding[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "content-encoding: gzip[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "content-type: application/json[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "date: Wed, 21 Oct 2026 08:19:50 GMT[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "x-request-id: d483aab3-995b-4fce-974f-0cafc7c4bcc5[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "via: 1.1 google[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "transfer-encoding: chunked[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:50,727 DEBUG [DefaultClientConnection] Receiving response: HTTP/1.1 200 OK 
+2026-10-21 09:19:50,727 DEBUG [headers] << HTTP/1.1 200 OK 
+2026-10-21 09:19:50,727 DEBUG [headers] << x-content-type-options: nosniff 
+2026-10-21 09:19:50,727 DEBUG [headers] << x-xss-protection: 0 
+2026-10-21 09:19:50,727 DEBUG [headers] << cache-control: no-cache, no-store, max-age=0, must-revalidate 
+2026-10-21 09:19:50,727 DEBUG [headers] << pragma: no-cache 
+2026-10-21 09:19:50,727 DEBUG [headers] << expires: 0 
+2026-10-21 09:19:50,728 DEBUG [headers] << strict-transport-security: max-age=31536000 ; includeSubDomains 
+2026-10-21 09:19:50,728 DEBUG [headers] << x-frame-options: DENY 
+2026-10-21 09:19:50,728 DEBUG [headers] << vary: accept-encoding 
+2026-10-21 09:19:50,728 DEBUG [headers] << content-encoding: gzip 
+2026-10-21 09:19:50,728 DEBUG [headers] << content-type: application/json 
+2026-10-21 09:19:50,728 DEBUG [headers] << date: Wed, 21 Oct 2026 08:19:50 GMT 
+2026-10-21 09:19:50,728 DEBUG [headers] << x-request-id: d483aab3-995b-4fce-974f-0cafc7c4bcc5 
+2026-10-21 09:19:50,728 DEBUG [headers] << via: 1.1 google 
+2026-10-21 09:19:50,728 DEBUG [headers] << transfer-encoding: chunked 
+2026-10-21 09:19:50,728 DEBUG [DefaultHttpClient] Connection can be kept alive indefinitely 
+2026-10-21 09:19:50,728 DEBUG [RestAssuredHttpBuilder] Parsing response as: application/json 
+2026-10-21 09:19:50,728 DEBUG [wire]  << "185[\r][\n]" 
+2026-10-21 09:19:50,728 DEBUG [wire]  << "[0x1f][0x8b][0x8][0x0][0x0][0x0][0x0][0x0][0x0][0x0][0x8d]R[0xc1]n[0xc2]0[0xc][0xfd][0x95]*g*%PZ[0xda][0x1b][0xc]11[0x8d][0x81][0xa0][0xa7]M;x[0x8d]+"[0x95][0x6]%fZ5[0xf1][0xef]s[0xa1][0xb0]I[0xdb][0xb4][0xdd][0xe2][0xe7][0x97][0x97]g[0xbf][0xbc][0x8b])[0x10][0x88][0xec]][0xac][0xc0]Qs=[0xcc][0xb5][0xc8]D[0xbf][0x8f] qX[0x84][0xf1]K[0xa2][0xc2](.[0xe3]p$[0x93]A8H[0xa4][0x1c]EE[0x2]I[0x19][0x89][0xde][0xf9]B[0xde][0xec][0xf1][0xc6]j[0x14][0x99][0xea][0x90]{Sb[0xd1][0x14][0x15]n[0x8][0xe8][0xe0]?[0x9b][0xe8][0xbc][0xad][0xa1]:[0x91][0xa6]H`*z[0xf7][0x84][0x9f][0x81][0xb6][0xbe]q[0x8][0x84]z[0xc2][0xa6][0xc4]j[0x1c][0xc7][0x91]L[0x15][0xbf][0xd6][0xc1][0xb9][0xd9][0xa1]'[0xd8][0xed][[0x9f][0xb2][0x1f][0x87]J[0x86]}[0x95][0xcb]4Si[0x16][0xa9]Gf[0xde][0x83][0xa7][0x85][0xd5][0xa6]4[0xdf]U[0xbe][0xf6][0xfe]![0xd5]Q[0xdd][0xda]V<[0x84][0x98][0xd7][0x84][0x8e]G[0xb8][0xd8][0xb1]?4rC[0x15][0xe6][0xf8]F[0xc]/[0xc0][0xf9]-T[0x81]-[0x3][0xda]b[0xb0][0xb6][\r][0x17]c[0xe3][0x82][0x99]u[0x5]2yf[0x9c][0xa7][0x7][0xd8][0xb5][0x1a]wv[7[0x9d][0xc5][0xe][0xda][0xec][0xc]m[[0x1b]F[0xeb][\n]" 
+2026-10-21 09:19:50,728 DEBUG [wire]  << ";[0x90][0xf7]U[0x98]W[0xa8] [0x98][0xa1]sH[\r]0[0x83][0xd3][0xc4]e91[0x8e][0xf9][0x99]P)'5[0x94][0xea]b[0x87][0xf7][0x9f][0xe]zb[0xc9]&\[0x7][0xfc][0xed]ms(K[0xf3][0xc6][0xcc][0xc9][0xa6][0x8][0xee][0xe][0xb5][0xb1][0x8e][0xd1][[0xac]5[0xba]S[0xa0][0xe7][0xe3]uTV=[0x1e]{b[0xac][0xb5]C[0xef][0x91][0xb3]}z[0xe6]=[0xd9][0x9a][0xa0][0xa0]k[0xde]O[0xcf]-i[0xc1][0xa5][0xee]>[0xe0][0x1a][0xfd][0xde][0xd6][0x1e][0x8b]c[0xd4][0xc6]1[0x94][0x8f][0xac][0xfe][0x1][0xbb][0xff] [0xc8][0xb6][0x2][0x0][0x0]" 
+2026-10-21 09:19:50,728 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:50,729 DEBUG [wire]  << "0[\r][\n]" 
+2026-10-21 09:19:50,729 DEBUG [wire]  << "[\r][\n]" 
+2026-10-21 09:19:50,729 DEBUG [RestAssuredHttpBuilder] Parsed data to instance of: class org.apache.http.conn.EofSensorInputStream 
+2026-10-21 09:19:50,731 DEBUG [BasicClientConnectionManager] Releasing connection org.apache.http.impl.conn.ManagedClientConnectionImpl@7563a82a 
+2026-10-21 09:19:50,731 DEBUG [BasicClientConnectionManager] Connection can be kept alive indefinitely 
+2026-10-21 09:19:50,793 DEBUG [Log] getEnableXray 
+2026-10-21 09:19:50,794 DEBUG [Log] getURIPortNumber 
+2026-10-21 09:19:50,794 DEBUG [Log] getURIBasePath 
+2026-10-21 09:19:50,794 DEBUG [Log] getApiURI 
+2026-10-21 09:19:50,794 DEBUG [Log] getAcceptInsecureCerts 
+2026-10-21 09:19:50,794 DEBUG [Log] getReportType 
+2026-10-21 09:19:50,794 DEBUG [Log] getXrayProjectKey 
+2026-10-21 09:19:50,966 DEBUG [cache] Couldn't find template in cache for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:50,966 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en_GB.ftl"): Not found 
+2026-10-21 09:19:50,967 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en.ftl"): Not found 
+2026-10-21 09:19:50,967 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa.ftl"): Found 
+2026-10-21 09:19:50,967 DEBUG [cache] Loading template for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/spark.spa.ftl" 
+2026-10-21 09:19:51,010 DEBUG [cache] Couldn't find template in cache for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,010 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,011 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en.ftl"): Not found 
+2026-10-21 09:19:51,011 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables.ftl"): Found 
+2026-10-21 09:19:51,011 DEBUG [cache] Loading template for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-variables.ftl" 
+2026-10-21 09:19:51,073 DEBUG [cache] Couldn't find template in cache for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,073 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,073 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en.ftl"): Not found 
+2026-10-21 09:19:51,073 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros.ftl"): Found 
+2026-10-21 09:19:51,073 DEBUG [cache] Loading template for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-macros.ftl" 
+2026-10-21 09:19:51,077 DEBUG [cache] Couldn't find template in cache for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,077 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,078 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en.ftl"): Not found 
+2026-10-21 09:19:51,078 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes.ftl"): Found 
+2026-10-21 09:19:51,078 DEBUG [cache] Loading template for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attributes.ftl" 
+2026-10-21 09:19:51,079 DEBUG [cache] Couldn't find template in cache for "spark/macros/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,079 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,079 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en.ftl"): Not found 
+2026-10-21 09:19:51,079 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log.ftl"): Found 
+2026-10-21 09:19:51,079 DEBUG [cache] Loading template for "spark/macros/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/log.ftl" 
+2026-10-21 09:19:51,080 DEBUG [cache] Couldn't find template in cache for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,080 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,080 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en.ftl"): Not found 
+2026-10-21 09:19:51,081 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes.ftl"): Found 
+2026-10-21 09:19:51,081 DEBUG [cache] Loading template for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/recurse_nodes.ftl" 
+2026-10-21 09:19:51,084 DEBUG [cache] "spark/macros/log.ftl"("en_GB", UTF-8, parsed) cached copy not yet stale; using cached. 
+2026-10-21 09:19:51,084 DEBUG [cache] Couldn't find template in cache for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,084 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,084 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en.ftl"): Not found 
+2026-10-21 09:19:51,085 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common.ftl"): Found 
+2026-10-21 09:19:51,085 DEBUG [cache] Loading template for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attr-common.ftl" 
+2026-10-21 09:19:51,088 DEBUG [cache] Couldn't find template in cache for "spark/partials/head.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,088 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,088 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en.ftl"): Not found 
+2026-10-21 09:19:51,089 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head.ftl"): Found 
+2026-10-21 09:19:51,089 DEBUG [cache] Loading template for "spark/partials/head.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/head.ftl" 
+2026-10-21 09:19:51,090 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,090 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,091 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en.ftl"): Not found 
+2026-10-21 09:19:51,091 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css.ftl"): Found 
+2026-10-21 09:19:51,091 DEBUG [cache] Loading template for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-css.ftl" 
+2026-10-21 09:19:51,091 DEBUG [cache] Couldn't find template in cache for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,091 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,091 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en.ftl"): Not found 
+2026-10-21 09:19:51,091 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar.ftl"): Found 
+2026-10-21 09:19:51,091 DEBUG [cache] Loading template for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/navbar.ftl" 
+2026-10-21 09:19:51,094 DEBUG [cache] Couldn't find template in cache for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,094 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,095 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en.ftl"): Not found 
+2026-10-21 09:19:51,095 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav.ftl"): Found 
+2026-10-21 09:19:51,095 DEBUG [cache] Loading template for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/sidenav.ftl" 
+2026-10-21 09:19:51,102 DEBUG [cache] Couldn't find template in cache for "spark/partials/test.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,102 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,102 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en.ftl"): Not found 
+2026-10-21 09:19:51,102 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test.ftl"): Found 
+2026-10-21 09:19:51,102 DEBUG [cache] Loading template for "spark/partials/test.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/test.ftl" 
+2026-10-21 09:19:51,118 DEBUG [cache] Couldn't find template in cache for "spark/partials/bdd-content.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,118 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,118 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content_en.ftl"): Not found 
+2026-10-21 09:19:51,118 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/bdd-content.ftl"): Found 
+2026-10-21 09:19:51,118 DEBUG [cache] Loading template for "spark/partials/bdd-content.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/bdd-content.ftl" 
+2026-10-21 09:19:51,125 DEBUG [cache] Couldn't find template in cache for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,125 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,125 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en.ftl"): Not found 
+2026-10-21 09:19:51,125 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard.ftl"): Found 
+2026-10-21 09:19:51,125 DEBUG [cache] Loading template for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/dashboard.ftl" 
+2026-10-21 09:19:51,140 DEBUG [cache] Couldn't find template in cache for "spark/partials/category.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,140 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,140 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en.ftl"): Not found 
+2026-10-21 09:19:51,140 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category.ftl"): Found 
+2026-10-21 09:19:51,140 DEBUG [cache] Loading template for "spark/partials/category.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/category.ftl" 
+2026-10-21 09:19:51,142 DEBUG [cache] Couldn't find template in cache for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,142 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,142 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en.ftl"): Not found 
+2026-10-21 09:19:51,142 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception.ftl"): Found 
+2026-10-21 09:19:51,142 DEBUG [cache] Loading template for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/exception.ftl" 
+2026-10-21 09:19:51,143 DEBUG [cache] Couldn't find template in cache for "spark/partials/author.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,143 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,143 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en.ftl"): Not found 
+2026-10-21 09:19:51,143 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author.ftl"): Found 
+2026-10-21 09:19:51,143 DEBUG [cache] Loading template for "spark/partials/author.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/author.ftl" 
+2026-10-21 09:19:51,144 DEBUG [cache] Couldn't find template in cache for "spark/partials/device.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,144 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,144 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en.ftl"): Not found 
+2026-10-21 09:19:51,144 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device.ftl"): Found 
+2026-10-21 09:19:51,144 DEBUG [cache] Loading template for "spark/partials/device.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/device.ftl" 
+2026-10-21 09:19:51,145 DEBUG [cache] Couldn't find template in cache for "spark/partials/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,145 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,145 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en.ftl"): Not found 
+2026-10-21 09:19:51,145 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log.ftl"): Found 
+2026-10-21 09:19:51,145 DEBUG [cache] Loading template for "spark/partials/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/log.ftl" 
+2026-10-21 09:19:51,145 DEBUG [cache] Couldn't find template in cache for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,146 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,146 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en.ftl"): Not found 
+2026-10-21 09:19:51,146 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts.ftl"): Found 
+2026-10-21 09:19:51,146 DEBUG [cache] Loading template for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/scripts.ftl" 
+2026-10-21 09:19:51,146 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,147 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,147 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en.ftl"): Not found 
+2026-10-21 09:19:51,147 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js.ftl"): Found 
+2026-10-21 09:19:51,147 DEBUG [cache] Loading template for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-js.ftl" 
+2026-10-21 09:19:51,207 DEBUG [cache] Couldn't find template in cache for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,207 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,207 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa_en.ftl"): Not found 
+2026-10-21 09:19:51,207 DEBUG [cache] TemplateLoader.findTemplateSource("spark/spark.spa.ftl"): Found 
+2026-10-21 09:19:51,207 DEBUG [cache] Loading template for "spark/spark.spa.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/spark.spa.ftl" 
+2026-10-21 09:19:51,208 DEBUG [cache] Couldn't find template in cache for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,208 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,209 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables_en.ftl"): Not found 
+2026-10-21 09:19:51,209 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-variables.ftl"): Found 
+2026-10-21 09:19:51,209 DEBUG [cache] Loading template for "commons/commons-variables.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-variables.ftl" 
+2026-10-21 09:19:51,210 DEBUG [cache] Couldn't find template in cache for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,210 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,210 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros_en.ftl"): Not found 
+2026-10-21 09:19:51,211 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-macros.ftl"): Found 
+2026-10-21 09:19:51,211 DEBUG [cache] Loading template for "commons/commons-macros.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-macros.ftl" 
+2026-10-21 09:19:51,212 DEBUG [cache] Couldn't find template in cache for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,212 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,212 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes_en.ftl"): Not found 
+2026-10-21 09:19:51,212 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attributes.ftl"): Found 
+2026-10-21 09:19:51,212 DEBUG [cache] Loading template for "spark/macros/attributes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attributes.ftl" 
+2026-10-21 09:19:51,213 DEBUG [cache] Couldn't find template in cache for "spark/macros/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,213 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,213 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log_en.ftl"): Not found 
+2026-10-21 09:19:51,213 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/log.ftl"): Found 
+2026-10-21 09:19:51,213 DEBUG [cache] Loading template for "spark/macros/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/log.ftl" 
+2026-10-21 09:19:51,214 DEBUG [cache] Couldn't find template in cache for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,214 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,215 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes_en.ftl"): Not found 
+2026-10-21 09:19:51,215 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/recurse_nodes.ftl"): Found 
+2026-10-21 09:19:51,215 DEBUG [cache] Loading template for "spark/macros/recurse_nodes.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/recurse_nodes.ftl" 
+2026-10-21 09:19:51,216 DEBUG [cache] "spark/macros/log.ftl"("en_GB", UTF-8, parsed) cached copy not yet stale; using cached. 
+2026-10-21 09:19:51,216 DEBUG [cache] Couldn't find template in cache for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,216 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,216 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common_en.ftl"): Not found 
+2026-10-21 09:19:51,216 DEBUG [cache] TemplateLoader.findTemplateSource("spark/macros/attr-common.ftl"): Found 
+2026-10-21 09:19:51,216 DEBUG [cache] Loading template for "spark/macros/attr-common.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/macros/attr-common.ftl" 
+2026-10-21 09:19:51,218 DEBUG [cache] Couldn't find template in cache for "spark/partials/head.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,218 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,218 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head_en.ftl"): Not found 
+2026-10-21 09:19:51,218 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/head.ftl"): Found 
+2026-10-21 09:19:51,218 DEBUG [cache] Loading template for "spark/partials/head.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/head.ftl" 
+2026-10-21 09:19:51,220 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,220 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,220 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css_en.ftl"): Not found 
+2026-10-21 09:19:51,220 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-css.ftl"): Found 
+2026-10-21 09:19:51,220 DEBUG [cache] Loading template for "commons/commons-inject-css.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-css.ftl" 
+2026-10-21 09:19:51,221 DEBUG [cache] Couldn't find template in cache for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,221 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,221 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar_en.ftl"): Not found 
+2026-10-21 09:19:51,221 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/navbar.ftl"): Found 
+2026-10-21 09:19:51,221 DEBUG [cache] Loading template for "spark/partials/navbar.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/navbar.ftl" 
+2026-10-21 09:19:51,222 DEBUG [cache] Couldn't find template in cache for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,222 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,222 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav_en.ftl"): Not found 
+2026-10-21 09:19:51,222 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/sidenav.ftl"): Found 
+2026-10-21 09:19:51,222 DEBUG [cache] Loading template for "spark/partials/sidenav.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/sidenav.ftl" 
+2026-10-21 09:19:51,224 DEBUG [cache] Couldn't find template in cache for "spark/partials/test.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,224 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,224 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test_en.ftl"): Not found 
+2026-10-21 09:19:51,225 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/test.ftl"): Found 
+2026-10-21 09:19:51,225 DEBUG [cache] Loading template for "spark/partials/test.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/test.ftl" 
+2026-10-21 09:19:51,228 DEBUG [cache] Couldn't find template in cache for "spark/partials/standard-content.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,229 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,229 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content_en.ftl"): Not found 
+2026-10-21 09:19:51,229 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/standard-content.ftl"): Found 
+2026-10-21 09:19:51,229 DEBUG [cache] Loading template for "spark/partials/standard-content.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/standard-content.ftl" 
+2026-10-21 09:19:51,232 DEBUG [cache] Couldn't find template in cache for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,232 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,232 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception_en.ftl"): Not found 
+2026-10-21 09:19:51,232 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/exception.ftl"): Found 
+2026-10-21 09:19:51,232 DEBUG [cache] Loading template for "spark/partials/exception.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/exception.ftl" 
+2026-10-21 09:19:51,233 DEBUG [cache] Couldn't find template in cache for "spark/partials/category.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,233 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,233 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category_en.ftl"): Not found 
+2026-10-21 09:19:51,233 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/category.ftl"): Found 
+2026-10-21 09:19:51,233 DEBUG [cache] Loading template for "spark/partials/category.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/category.ftl" 
+2026-10-21 09:19:51,234 DEBUG [cache] Couldn't find template in cache for "spark/partials/device.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,234 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,234 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device_en.ftl"): Not found 
+2026-10-21 09:19:51,234 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/device.ftl"): Found 
+2026-10-21 09:19:51,234 DEBUG [cache] Loading template for "spark/partials/device.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/device.ftl" 
+2026-10-21 09:19:51,235 DEBUG [cache] Couldn't find template in cache for "spark/partials/author.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,235 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,235 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author_en.ftl"): Not found 
+2026-10-21 09:19:51,235 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/author.ftl"): Found 
+2026-10-21 09:19:51,235 DEBUG [cache] Loading template for "spark/partials/author.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/author.ftl" 
+2026-10-21 09:19:51,236 DEBUG [cache] Couldn't find template in cache for "spark/partials/log.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,236 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,236 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log_en.ftl"): Not found 
+2026-10-21 09:19:51,236 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/log.ftl"): Found 
+2026-10-21 09:19:51,236 DEBUG [cache] Loading template for "spark/partials/log.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/log.ftl" 
+2026-10-21 09:19:51,237 DEBUG [cache] Couldn't find template in cache for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,237 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,237 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard_en.ftl"): Not found 
+2026-10-21 09:19:51,237 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/dashboard.ftl"): Found 
+2026-10-21 09:19:51,237 DEBUG [cache] Loading template for "spark/partials/dashboard.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/dashboard.ftl" 
+2026-10-21 09:19:51,248 DEBUG [cache] Couldn't find template in cache for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,248 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,248 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts_en.ftl"): Not found 
+2026-10-21 09:19:51,248 DEBUG [cache] TemplateLoader.findTemplateSource("spark/partials/scripts.ftl"): Found 
+2026-10-21 09:19:51,248 DEBUG [cache] Loading template for "spark/partials/scripts.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/spark/partials/scripts.ftl" 
+2026-10-21 09:19:51,249 DEBUG [cache] Couldn't find template in cache for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed); will try to load it. 
+2026-10-21 09:19:51,249 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en_GB.ftl"): Not found 
+2026-10-21 09:19:51,249 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js_en.ftl"): Not found 
+2026-10-21 09:19:51,249 DEBUG [cache] TemplateLoader.findTemplateSource("commons/commons-inject-js.ftl"): Found 
+2026-10-21 09:19:51,249 DEBUG [cache] Loading template for "commons/commons-inject-js.ftl"("en_GB", UTF-8, parsed) from "jar:file:/C:/Users/5619882/.m2/repository/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar!/com/aventstack/extentreports/templates/commons/commons-inject-js.ftl" 
+2026-10-21 09:19:51,291 DEBUG [Log] getEnableXray 
