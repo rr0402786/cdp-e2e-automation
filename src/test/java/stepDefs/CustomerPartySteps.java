@@ -3,7 +3,9 @@ package stepDefs;
 import api.CustomerApiClient;
 import api.CdpApiClient;
 
+import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 import io.cucumber.java.Before;
+import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
@@ -20,6 +22,13 @@ import reporting.E2EReportHelper;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import validation.FieldComparison;
+import validation.PartyReconciliationValidator;
+import java.util.List;
+
+
+
+
 
 
 public class CustomerPartySteps {
@@ -41,19 +50,50 @@ public class CustomerPartySteps {
     private final StringBuilder cdpPollingHistory =
             new StringBuilder();
 
+    private final PartyReconciliationValidator reconciliationValidator =
+            new PartyReconciliationValidator();
+
+    private List<FieldComparison> reconciliationResults;
+
+    private boolean e2eSummaryAttached;
+
     @Before
     public void beforeScenario(Scenario scenario) {
+
         this.scenario = scenario;
+
+        this.e2eSummaryAttached = false;
+
+        this.cdpPollingHistory.setLength(0);
     }
     @Given("a valid Individual customer request is available")
-    public void aValidIndividualCustomerRequestIsAvailable() {
+    public void aValidIndividualCustomerRequestIsAvailable()
+            throws Exception {
 
-        String message =
-                "Valid Individual customer request is available";
+        Path payloadPath =
+                Path.of(
+                        "src/test/resources/payloads/valid-individual.json"
+                );
 
-        System.out.println("GIVEN: " + message);
+        customerRequestJson =
+                Files.readString(
+                        payloadPath,
+                        StandardCharsets.UTF_8
+                );
 
-        scenario.log(message);
+        if (customerRequestJson.isBlank()) {
+            throw new AssertionError(
+                    "Customer request payload is empty"
+            );
+        }
+
+        scenario.log(
+                "Valid Individual customer request is available"
+        );
+
+        System.out.println(
+                "GIVEN: Valid Individual customer request is available"
+        );
     }
 
 
@@ -254,17 +294,137 @@ public class CustomerPartySteps {
                         + cdpPartyId
         );
 
-        scenario.log(
-                "CDP polling history:"
-                        + System.lineSeparator()
-                        + cdpPollingHistory
+
+
+    }
+
+    @Then("the core customer attributes should match in CDP")
+    public void theCoreCustomerAttributesShouldMatchInCDP() {
+
+        if (cdpResponse == null) {
+
+            throw new AssertionError(
+                    "CDP response is not available "
+                            + "for reconciliation"
+            );
+        }
+
+
+        reconciliationResults =
+                reconciliationValidator.reconcile(
+                        customerRequestJson,
+                        cdpResponse
+                );
+
+
+        StringBuilder failures =
+                new StringBuilder();
+
+
+        for (FieldComparison result
+                : reconciliationResults) {
+
+            String status =
+                    result.matched()
+                            ? "PASS"
+                            : "FAIL";
+
+
+            String message =
+                    result.field()
+                            + " | Source: "
+                            + result.sourceValue()
+                            + " | CDP: "
+                            + result.cdpValue()
+                            + " | "
+                            + status;
+
+
+            System.out.println(message);
+
+           // scenario.log(message);
+
+
+            if (!result.matched()) {
+
+                failures
+                        .append(message)
+                        .append(
+                                System.lineSeparator()
+                        );
+            }
+        }
+
+
+        if (!failures.isEmpty()) {
+
+            throw new AssertionError(
+                    "CDP reconciliation failed:"
+                            + System.lineSeparator()
+                            + failures
+            );
+        }
+
+
+        System.out.println(
+                "Core customer reconciliation successful"
         );
-        E2EReportHelper.attachPropagationSummary(
+
+        scenario.log(
+                "Core customer reconciliation successful"
+        );
+        E2EReportHelper.attachE2ESummary(
                 customerApiResponse.statusCode(),
                 ocisPartyReference,
                 cdpPartyId,
-                cdpPollingHistory.toString()
+                cdpPollingHistory.toString(),
+                reconciliationResults,
+                null
         );
+
+        String sparkSummary =
+                E2EReportHelper.buildSparkSummary(
+                        customerApiResponse.statusCode(),
+                        ocisPartyReference,
+                        cdpPartyId,
+                        cdpPollingHistory.toString(),
+                        reconciliationResults
+                );
+
+        ExtentCucumberAdapter.addTestStepLog(
+                sparkSummary
+        );
+
+        e2eSummaryAttached = true;
+    }
+    @After
+    public void afterScenario(Scenario scenario) {
+
+        if (scenario.isFailed()
+                && !e2eSummaryAttached) {
+
+            int customerApiStatus =
+                    customerApiResponse == null
+                            ? 0
+                            : customerApiResponse.statusCode();
+
+            String failureReason =
+                    "Scenario failed before successful "
+                            + "completion. "
+                            + "See failed Cucumber step "
+                            + "and execution logs for details.";
+
+            E2EReportHelper.attachE2ESummary(
+                    customerApiStatus,
+                    ocisPartyReference,
+                    cdpPartyId,
+                    cdpPollingHistory.toString(),
+                    reconciliationResults,
+                    failureReason
+            );
+
+            e2eSummaryAttached = true;
+        }
     }
 
 }

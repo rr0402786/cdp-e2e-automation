@@ -10,6 +10,8 @@
 		<listener class-name="annotations.XrayListener" />
 		<listener class-name="org.testng.reporters.XMLReporter" />
 		<listener class-name="report.XrayUploadXMLReporter" />
+		<listener class-name="reporting.EmailReportListener"/>
+
 	</listeners>
 
 

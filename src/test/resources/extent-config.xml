@@ -11,10 +11,10 @@
         <protocol>https</protocol>
 
         <!-- title of the document -->
-        <documentTitle>COESF Cucumber Framework</documentTitle>
+        <documentTitle>CDP End-to-End Automation</documentTitle>
 
         <!-- report name - displayed at top-nav -->
-        <reportName>COESF Cucumber Report</reportName>
+        <reportName>Customer API - OCIS - CDP E2E Report</reportName>
 
         <!-- global date format override -->  <!-- defaults to yyyy-MM-dd -->
         <dateFormat>yyyy-MM-dd</dateFormat>
