@@ -7,6 +7,12 @@ import java.util.List;
 
 public final class E2EReportHelper {
 
+    private static final String LINE =
+            "====================================================";
+
+    private static final String SEPARATOR =
+            "----------------------------------------------------";
+
     private E2EReportHelper() {
         // Utility class
     }
@@ -25,23 +31,159 @@ public final class E2EReportHelper {
                 "CUSTOMER API -> OCIS -> CDP E2E VALIDATION"
         );
         report.append(System.lineSeparator());
+        report.append(LINE);
+        report.append(System.lineSeparator());
+        report.append(System.lineSeparator());
+
+        appendCreateSection(
+                report,
+                customerApiStatus,
+                ocisReference
+        );
+
+        appendPropagationSection(
+                report,
+                pollingHistory
+        );
+
+        appendRetrieveSection(
+                report,
+                ocisReference,
+                cdpPartyId
+        );
+
+        appendReconciliationSection(
+                report,
+                reconciliationResults
+        );
+
+        boolean overallPassed =
+                isOverallPassed(
+                        customerApiStatus,
+                        ocisReference,
+                        cdpPartyId,
+                        reconciliationResults,
+                        failureReason
+                );
+
+        if (isNotBlank(failureReason)) {
+            appendFailureSection(
+                    report,
+                    failureReason
+            );
+        }
+
+        report.append(LINE);
+        report.append(System.lineSeparator());
 
         report.append(
-                "===================================================="
+                "OVERALL E2E RESULT: "
+                        + (
+                        overallPassed
+                                ? "PASS"
+                                : "FAIL"
+                )
         );
-        report.append(System.lineSeparator());
-        report.append(System.lineSeparator());
 
+        report.append(System.lineSeparator());
+        report.append(LINE);
 
-        /*
-         * CREATE
-         */
+        String summary = report.toString();
+
+        Allure.addAttachment(
+                overallPassed
+                        ? "CDP E2E Validation Summary - PASS"
+                        : "CDP E2E Validation Summary - FAIL",
+                "text/plain",
+                summary
+        );
+
+        return summary;
+    }
+
+    public static String buildSparkSummary(
+            int customerApiStatus,
+            String ocisReference,
+            String cdpPartyId,
+            String pollingHistory,
+            List<FieldComparison> reconciliationResults) {
+
+        boolean overallPassed =
+                isOverallPassed(
+                        customerApiStatus,
+                        ocisReference,
+                        cdpPartyId,
+                        reconciliationResults,
+                        null
+                );
+
+        StringBuilder html = new StringBuilder();
+
+        html.append(
+                "<div style='font-family:Arial,sans-serif;"
+                        + "margin-top:15px;'>"
+        );
+
+        html.append(
+                "<h4 style='color:#1f4e78;"
+                        + "margin-bottom:10px;'>"
+                        + "CDP E2E Validation Summary"
+                        + "</h4>"
+        );
+
+        appendSparkStageSummary(
+                html,
+                customerApiStatus,
+                ocisReference,
+                cdpPartyId
+        );
+
+        appendSparkPropagationHistory(
+                html,
+                pollingHistory
+        );
+
+        appendSparkReconciliationTable(
+                html,
+                reconciliationResults
+        );
+
+        String overallColour =
+                overallPassed
+                        ? "#28a745"
+                        : "#dc3545";
+
+        html.append(
+                "<div style='margin-top:18px;"
+                        + "padding:12px;"
+                        + "font-weight:bold;"
+                        + "font-size:16px;"
+                        + "color:white;"
+                        + "background-color:"
+                        + overallColour
+                        + ";'>"
+                        + "OVERALL E2E RESULT: "
+                        + (
+                        overallPassed
+                                ? "PASS"
+                                : "FAIL"
+                )
+                        + "</div>"
+        );
+
+        html.append("</div>");
+
+        return html.toString();
+    }
+
+    private static void appendCreateSection(
+            StringBuilder report,
+            int customerApiStatus,
+            String ocisReference) {
+
         report.append("CREATE");
         report.append(System.lineSeparator());
-
-        report.append(
-                "----------------------------------------------------"
-        );
+        report.append(SEPARATOR);
         report.append(System.lineSeparator());
 
         report.append(
@@ -69,17 +211,15 @@ public final class E2EReportHelper {
         );
 
         report.append(System.lineSeparator());
+    }
 
+    private static void appendPropagationSection(
+            StringBuilder report,
+            String pollingHistory) {
 
-        /*
-         * PROPAGATION
-         */
         report.append("PROPAGATION");
         report.append(System.lineSeparator());
-
-        report.append(
-                "----------------------------------------------------"
-        );
+        report.append(SEPARATOR);
         report.append(System.lineSeparator());
 
         if (isNotBlank(pollingHistory)) {
@@ -107,17 +247,16 @@ public final class E2EReportHelper {
         }
 
         report.append(System.lineSeparator());
+    }
 
+    private static void appendRetrieveSection(
+            StringBuilder report,
+            String ocisReference,
+            String cdpPartyId) {
 
-        /*
-         * RETRIEVE
-         */
         report.append("RETRIEVE");
         report.append(System.lineSeparator());
-
-        report.append(
-                "----------------------------------------------------"
-        );
+        report.append(SEPARATOR);
         report.append(System.lineSeparator());
 
         report.append(
@@ -147,79 +286,20 @@ public final class E2EReportHelper {
         );
 
         report.append(System.lineSeparator());
+    }
 
+    private static void appendReconciliationSection(
+            StringBuilder report,
+            List<FieldComparison> reconciliationResults) {
 
-        /*
-         * DATA RECONCILIATION
-         */
         report.append("DATA RECONCILIATION");
         report.append(System.lineSeparator());
-
-        report.append(
-                "===================================================="
-        );
+        report.append(LINE);
         report.append(System.lineSeparator());
         report.append(System.lineSeparator());
 
-
-        if (reconciliationResults != null
-                && !reconciliationResults.isEmpty()) {
-
-            for (FieldComparison result
-                    : reconciliationResults) {
-
-                report.append(
-                        String.format(
-                                "%-18s : %s%n",
-                                "Attribute",
-                                safeValue(result.field())
-                        )
-                );
-
-                report.append(
-                        String.format(
-                                "%-18s : %s%n",
-                                "Customer API",
-                                safeValue(
-                                        result.sourceValue()
-                                )
-                        )
-                );
-
-                report.append(
-                        String.format(
-                                "%-18s : %s%n",
-                                "CDP",
-                                safeValue(
-                                        result.cdpValue()
-                                )
-                        )
-                );
-
-                report.append(
-                        String.format(
-                                "%-18s : %s%n",
-                                "Result",
-                                result.matched()
-                                        ? "PASS"
-                                        : "FAIL"
-                        )
-                );
-
-                report.append(
-                        "----------------------------------------------------"
-                );
-
-                report.append(
-                        System.lineSeparator()
-                );
-
-                report.append(
-                        System.lineSeparator()
-                );
-            }
-
-        } else {
+        if (reconciliationResults == null
+                || reconciliationResults.isEmpty()) {
 
             report.append(
                     "Reconciliation was not executed "
@@ -233,150 +313,93 @@ public final class E2EReportHelper {
             report.append(
                     System.lineSeparator()
             );
+
+            return;
         }
 
+        for (FieldComparison result
+                : reconciliationResults) {
 
-        /*
-         * Determine results
-         */
-        boolean reconciliationPassed =
-                reconciliationResults != null
-                        && !reconciliationResults.isEmpty()
-                        && reconciliationResults
-                        .stream()
-                        .allMatch(
-                                FieldComparison::matched
-                        );
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Attribute",
+                            safeValue(result.field())
+                    )
+            );
 
-        boolean overallPassed =
-                isSuccessfulStatus(customerApiStatus)
-                        && isNotBlank(ocisReference)
-                        && isNotBlank(cdpPartyId)
-                        && reconciliationPassed
-                        && !isNotBlank(failureReason);
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Source",
+                            safeValue(result.sourceValue())
+                    )
+            );
 
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Rule",
+                            safeValue(result.rule())
+                    )
+            );
 
-        /*
-         * Failure diagnostics
-         */
-        if (isNotBlank(failureReason)) {
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Expected CDP",
+                            safeValue(result.expectedValue())
+                    )
+            );
 
-            report.append("FAILURE DIAGNOSTICS");
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Actual CDP",
+                            safeValue(result.cdpValue())
+                    )
+            );
+
+            report.append(
+                    String.format(
+                            "%-18s : %s%n",
+                            "Result",
+                            result.matched()
+                                    ? "PASS"
+                                    : "FAIL"
+                    )
+            );
+
+            report.append(SEPARATOR);
             report.append(System.lineSeparator());
-
-            report.append(
-                    "----------------------------------------------------"
-            );
             report.append(System.lineSeparator());
-
-            report.append(
-                    "Reason: "
-                            + failureReason
-            );
-
-            report.append(
-                    System.lineSeparator()
-            );
-
-            report.append(
-                    System.lineSeparator()
-            );
         }
-
-
-        /*
-         * FINAL RESULT
-         */
-        report.append(
-                "===================================================="
-        );
-
-        report.append(
-                System.lineSeparator()
-        );
-
-        report.append(
-                "OVERALL E2E RESULT: "
-                        + (
-                        overallPassed
-                                ? "PASS"
-                                : "FAIL"
-                )
-        );
-
-        report.append(
-                System.lineSeparator()
-        );
-
-        report.append(
-                "===================================================="
-        );
-
-
-        /*
-         * Allure attachment
-         */
-        String summary = report.toString();
-
-        Allure.addAttachment(
-                "CDP E2E Validation Summary",
-                "text/plain",
-                summary
-        );
-
-        return summary;
     }
 
+    private static void appendFailureSection(
+            StringBuilder report,
+            String failureReason) {
 
-    private static boolean isSuccessfulStatus(
-            int statusCode) {
+        report.append("FAILURE DIAGNOSTICS");
+        report.append(System.lineSeparator());
+        report.append(SEPARATOR);
+        report.append(System.lineSeparator());
 
-        return statusCode >= 200
-                && statusCode < 300;
+        report.append(
+                "Reason: "
+                        + failureReason
+        );
+
+        report.append(System.lineSeparator());
+        report.append(System.lineSeparator());
     }
 
-
-    private static boolean isNotBlank(
-            String value) {
-
-        return value != null
-                && !value.isBlank();
-    }
-
-
-    private static String safeValue(
-            String value) {
-
-        return value == null
-                ? "<not available>"
-                : value;
-    }
-
-    public static String buildSparkSummary(
+    private static void appendSparkStageSummary(
+            StringBuilder html,
             int customerApiStatus,
             String ocisReference,
-            String cdpPartyId,
-            String pollingHistory,
-            List<FieldComparison> reconciliationResults) {
+            String cdpPartyId) {
 
-        StringBuilder html = new StringBuilder();
-
-        html.append(
-                "<div style='font-family:Arial,sans-serif;"
-                        + "margin-top:15px;'>"
-        );
-
-        html.append(
-                "<h4 style='color:#1f4e78;"
-                        + "margin-bottom:10px;'>"
-                        + "CDP E2E Validation Summary"
-                        + "</h4>"
-        );
-
-
-        /*
-         * CREATE / RETRIEVE SUMMARY
-         */
         html.append(
                 "<table style='border-collapse:collapse;"
                         + "width:100%;margin-bottom:18px;'>"
@@ -385,22 +408,20 @@ public final class E2EReportHelper {
         html.append(
                 "<tr style='background-color:#1f4e78;"
                         + "color:white;'>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Stage</th>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Evidence</th>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Result</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Stage</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Evidence</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Result</th>"
                         + "</tr>"
         );
-
 
         addSparkRow(
                 html,
                 "Customer API Create",
                 "HTTP " + customerApiStatus,
-                customerApiStatus >= 200
-                        && customerApiStatus < 300
+                isSuccessfulStatus(customerApiStatus)
                         ? "PASS"
                         : "FAIL"
         );
@@ -408,7 +429,8 @@ public final class E2EReportHelper {
         addSparkRow(
                 html,
                 "OCIS Party Creation",
-                "Reference: " + htmlValue(ocisReference),
+                "Reference: "
+                        + htmlValue(ocisReference),
                 isNotBlank(ocisReference)
                         ? "PASS"
                         : "FAIL"
@@ -417,18 +439,20 @@ public final class E2EReportHelper {
         addSparkRow(
                 html,
                 "CDP Party Retrieval",
-                "UUID: " + htmlValue(cdpPartyId),
+                "UUID: "
+                        + htmlValue(cdpPartyId),
                 isNotBlank(cdpPartyId)
                         ? "PASS"
                         : "FAIL"
         );
 
         html.append("</table>");
+    }
 
+    private static void appendSparkPropagationHistory(
+            StringBuilder html,
+            String pollingHistory) {
 
-        /*
-         * PROPAGATION
-         */
         html.append(
                 "<h5 style='color:#1f4e78;'>"
                         + "Propagation Evidence"
@@ -447,7 +471,11 @@ public final class E2EReportHelper {
             html.append(
                     escapeHtml(pollingHistory)
                             .replace(
-                                    System.lineSeparator(),
+                                    "\r\n",
+                                    "<br>"
+                            )
+                            .replace(
+                                    "\n",
                                     "<br>"
                             )
             );
@@ -460,14 +488,15 @@ public final class E2EReportHelper {
         }
 
         html.append("</div>");
+    }
 
+    private static void appendSparkReconciliationTable(
+            StringBuilder html,
+            List<FieldComparison> reconciliationResults) {
 
-        /*
-         * RECONCILIATION
-         */
         html.append(
                 "<h5 style='color:#1f4e78;'>"
-                        + "Data Reconciliation"
+                        + "Rule-Driven Data Reconciliation"
                         + "</h5>"
         );
 
@@ -479,63 +508,68 @@ public final class E2EReportHelper {
         html.append(
                 "<tr style='background-color:#1f4e78;"
                         + "color:white;'>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Attribute</th>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Customer API</th>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "CDP</th>"
-                        + "<th style='padding:8px;border:1px solid #ddd;'>"
-                        + "Result</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Attribute</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Source</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Rule</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Expected CDP</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Actual CDP</th>"
+                        + "<th style='padding:8px;"
+                        + "border:1px solid #ddd;'>Result</th>"
                         + "</tr>"
         );
 
+        if (reconciliationResults == null
+                || reconciliationResults.isEmpty()) {
 
-        if (reconciliationResults != null) {
+            html.append(
+                    "<tr><td colspan='6' "
+                            + "style='padding:8px;"
+                            + "border:1px solid #ddd;'>"
+                            + "No reconciliation results available."
+                            + "</td></tr>"
+            );
+
+        } else {
 
             for (FieldComparison result
                     : reconciliationResults) {
 
-                String status =
-                        result.matched()
-                                ? "PASS"
-                                : "FAIL";
+                html.append("<tr>");
+
+                addHtmlCell(
+                        html,
+                        result.field()
+                );
+
+                addHtmlCell(
+                        html,
+                        result.sourceValue()
+                );
+
+                addHtmlCell(
+                        html,
+                        result.rule()
+                );
+
+                addHtmlCell(
+                        html,
+                        result.expectedValue()
+                );
+
+                addHtmlCell(
+                        html,
+                        result.cdpValue()
+                );
 
                 String colour =
                         result.matched()
                                 ? "#28a745"
                                 : "#dc3545";
-
-                html.append("<tr>");
-
-                html.append(
-                        "<td style='padding:8px;"
-                                + "border:1px solid #ddd;'>"
-                                + escapeHtml(result.field())
-                                + "</td>"
-                );
-
-                html.append(
-                        "<td style='padding:8px;"
-                                + "border:1px solid #ddd;'>"
-                                + escapeHtml(
-                                htmlValue(
-                                        result.sourceValue()
-                                )
-                        )
-                                + "</td>"
-                );
-
-                html.append(
-                        "<td style='padding:8px;"
-                                + "border:1px solid #ddd;'>"
-                                + escapeHtml(
-                                htmlValue(
-                                        result.cdpValue()
-                                )
-                        )
-                                + "</td>"
-                );
 
                 html.append(
                         "<td style='padding:8px;"
@@ -544,7 +578,11 @@ public final class E2EReportHelper {
                                 + "color:"
                                 + colour
                                 + ";'>"
-                                + status
+                                + (
+                                result.matched()
+                                        ? "PASS"
+                                        : "FAIL"
+                        )
                                 + "</td>"
                 );
 
@@ -553,55 +591,6 @@ public final class E2EReportHelper {
         }
 
         html.append("</table>");
-
-
-        /*
-         * OVERALL RESULT
-         */
-        boolean reconciliationPassed =
-                reconciliationResults != null
-                        && !reconciliationResults.isEmpty()
-                        && reconciliationResults
-                        .stream()
-                        .allMatch(
-                                FieldComparison::matched
-                        );
-
-        boolean overallPassed =
-                customerApiStatus >= 200
-                        && customerApiStatus < 300
-                        && isNotBlank(ocisReference)
-                        && isNotBlank(cdpPartyId)
-                        && reconciliationPassed;
-
-
-        String overallColour =
-                overallPassed
-                        ? "#28a745"
-                        : "#dc3545";
-
-
-        html.append(
-                "<div style='margin-top:18px;"
-                        + "padding:12px;"
-                        + "font-weight:bold;"
-                        + "font-size:16px;"
-                        + "color:white;"
-                        + "background-color:"
-                        + overallColour
-                        + ";'>"
-                        + "OVERALL E2E RESULT: "
-                        + (
-                        overallPassed
-                                ? "PASS"
-                                : "FAIL"
-                )
-                        + "</div>"
-        );
-
-        html.append("</div>");
-
-        return html.toString();
     }
 
     private static void addSparkRow(
@@ -617,18 +606,14 @@ public final class E2EReportHelper {
 
         html.append("<tr>");
 
-        html.append(
-                "<td style='padding:8px;"
-                        + "border:1px solid #ddd;'>"
-                        + escapeHtml(stage)
-                        + "</td>"
+        addHtmlCell(
+                html,
+                stage
         );
 
-        html.append(
-                "<td style='padding:8px;"
-                        + "border:1px solid #ddd;'>"
-                        + escapeHtml(evidence)
-                        + "</td>"
+        addHtmlCell(
+                html,
+                evidence
         );
 
         html.append(
@@ -638,13 +623,72 @@ public final class E2EReportHelper {
                         + "color:"
                         + colour
                         + ";'>"
-                        + result
+                        + escapeHtml(result)
                         + "</td>"
         );
 
         html.append("</tr>");
     }
 
+    private static void addHtmlCell(
+            StringBuilder html,
+            String value) {
+
+        html.append(
+                "<td style='padding:8px;"
+                        + "border:1px solid #ddd;"
+                        + "vertical-align:top;'>"
+                        + escapeHtml(
+                        safeValue(value)
+                )
+                        + "</td>"
+        );
+    }
+
+    private static boolean isOverallPassed(
+            int customerApiStatus,
+            String ocisReference,
+            String cdpPartyId,
+            List<FieldComparison> reconciliationResults,
+            String failureReason) {
+
+        boolean reconciliationPassed =
+                reconciliationResults != null
+                        && !reconciliationResults.isEmpty()
+                        && reconciliationResults
+                        .stream()
+                        .allMatch(
+                                FieldComparison::matched
+                        );
+
+        return isSuccessfulStatus(customerApiStatus)
+                && isNotBlank(ocisReference)
+                && isNotBlank(cdpPartyId)
+                && reconciliationPassed
+                && !isNotBlank(failureReason);
+    }
+
+    private static boolean isSuccessfulStatus(
+            int statusCode) {
+
+        return statusCode >= 200
+                && statusCode < 300;
+    }
+
+    private static boolean isNotBlank(
+            String value) {
+
+        return value != null
+                && !value.isBlank();
+    }
+
+    private static String safeValue(
+            String value) {
+
+        return value == null
+                ? "<not available>"
+                : value;
+    }
 
     private static String htmlValue(
             String value) {
@@ -653,7 +697,6 @@ public final class E2EReportHelper {
                 ? "Not available"
                 : value;
     }
-
 
     private static String escapeHtml(
             String value) {

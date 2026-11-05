@@ -334,7 +334,11 @@ public class CustomerPartySteps {
                     result.field()
                             + " | Source: "
                             + result.sourceValue()
-                            + " | CDP: "
+                            + " | Rule: "
+                            + result.rule()
+                            + " | Expected CDP: "
+                            + result.expectedValue()
+                            + " | Actual CDP: "
                             + result.cdpValue()
                             + " | "
                             + status;

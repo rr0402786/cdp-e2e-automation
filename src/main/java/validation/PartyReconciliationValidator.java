@@ -3,14 +3,50 @@ package validation;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class PartyReconciliationValidator {
+
+    private static final String PERSON_DETAIL_PATH =
+            "Data.Party.PersonalPartyDetails.PersonDetail.";
+
+    /*
+     * Include only mappings confirmed by the authoritative
+     * Customer API / OCIS to CDP mapping specification.
+     *
+     * MALE -> Male is confirmed by the current POC.
+     * Confirm all other supported domain values with the team
+     * before adding them.
+     */
+    private static final Map<String, String> GENDER_MAPPING =
+            Map.of(
+                    "MALE", "Male",
+                    "FEMALE", "Female"
+            );
 
     public List<FieldComparison> reconcile(
             String customerRequestJson,
             Response cdpResponse) {
+
+        if (customerRequestJson == null
+                || customerRequestJson.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Customer request JSON is not available"
+            );
+        }
+
+        if (cdpResponse == null) {
+
+            throw new IllegalArgumentException(
+                    "CDP response is not available"
+            );
+        }
 
         JsonPath source =
                 JsonPath.from(customerRequestJson);
@@ -22,145 +58,181 @@ public class PartyReconciliationValidator {
                 new ArrayList<>();
 
 
-        // FIRST NAME
-
+        /*
+         * FIRST NAME
+         *
+         * Source:
+         * individual.foreNames[0]
+         *
+         * Target:
+         * PersonDetail.FirstName
+         *
+         * Rule:
+         * Exact pass-through
+         */
         String sourceFirstName =
                 source.getString(
                         "individual.foreNames[0]"
                 );
 
-        String cdpFirstName =
+        String actualCdpFirstName =
                 cdp.getString(
-                        "Data.Party.PersonalPartyDetails"
-                                + ".PersonDetail.FirstName"
+                        PERSON_DETAIL_PATH
+                                + "FirstName"
                 );
 
         results.add(
-                compare(
+                exactComparison(
                         "First Name",
                         sourceFirstName,
-                        cdpFirstName
+                        actualCdpFirstName
                 )
         );
 
 
-        // LAST NAME
-
+        /*
+         * LAST NAME
+         *
+         * Rule:
+         * Exact pass-through
+         */
         String sourceLastName =
                 source.getString(
                         "individual.lastName"
                 );
 
-        String cdpLastName =
+        String actualCdpLastName =
                 cdp.getString(
-                        "Data.Party.PersonalPartyDetails"
-                                + ".PersonDetail.LastName"
+                        PERSON_DETAIL_PATH
+                                + "LastName"
                 );
 
         results.add(
-                compare(
+                exactComparison(
                         "Last Name",
                         sourceLastName,
-                        cdpLastName
+                        actualCdpLastName
                 )
         );
 
 
-        // DATE OF BIRTH
-
-        String sourceDob =
+        /*
+         * DATE OF BIRTH
+         *
+         * Source:
+         * 1970-05-01
+         *
+         * Expected CDP:
+         * 19700501
+         *
+         * Rule:
+         * yyyy-MM-dd -> yyyyMMdd
+         */
+        String sourceDateOfBirth =
                 source.getString(
                         "individual.birthDate"
                 );
 
-        String cdpDob =
+        String actualCdpDateOfBirth =
                 cdp.getString(
-                        "Data.Party.PersonalPartyDetails"
-                                + ".PersonDetail.DateOfBirth"
+                        PERSON_DETAIL_PATH
+                                + "DateOfBirth"
                 );
 
-        /*
-         * Customer API:
-         * 1970-05-01
-         *
-         * CDP:
-         * 19700501
-         */
-
-        String normalisedSourceDob =
-                sourceDob == null
-                        ? null
-                        : sourceDob.replace("-", "");
+        String expectedCdpDateOfBirth =
+                transformDateOfBirth(
+                        sourceDateOfBirth
+                );
 
         results.add(
                 new FieldComparison(
                         "Date of Birth",
-                        sourceDob,
-                        cdpDob,
+                        sourceDateOfBirth,
+                        "Format yyyy-MM-dd -> yyyyMMdd",
+                        expectedCdpDateOfBirth,
+                        actualCdpDateOfBirth,
                         safeEquals(
-                                normalisedSourceDob,
-                                cdpDob
+                                expectedCdpDateOfBirth,
+                                actualCdpDateOfBirth
                         )
                 )
         );
 
 
-        // GENDER
-
+        /*
+         * GENDER
+         *
+         * Source:
+         * MALE
+         *
+         * Expected CDP:
+         * Male
+         *
+         * Rule:
+         * Explicit domain mapping
+         */
         String sourceGender =
                 source.getString(
                         "individual.gender"
                 );
 
-        String cdpGender =
+        String actualCdpGender =
                 cdp.getString(
-                        "Data.Party.PersonalPartyDetails"
-                                + ".PersonDetail.GenderText"
+                        PERSON_DETAIL_PATH
+                                + "GenderText"
                 );
 
-        /*
-         * Customer API:
-         * MALE
-         *
-         * CDP:
-         * Male
-         *
-         * For this POC, case-insensitive comparison
-         * is sufficient because the semantic value
-         * is identical.
-         */
+        String expectedCdpGender =
+                GENDER_MAPPING.get(
+                        sourceGender
+                );
+
+        String genderRule =
+                expectedCdpGender == null
+                        ? "No approved mapping configured for "
+                        + safeDisplayValue(sourceGender)
+                        : sourceGender
+                        + " -> "
+                        + expectedCdpGender;
 
         results.add(
                 new FieldComparison(
                         "Gender",
                         sourceGender,
-                        cdpGender,
-                        equalsIgnoringCase(
-                                sourceGender,
-                                cdpGender
+                        genderRule,
+                        expectedCdpGender,
+                        actualCdpGender,
+                        expectedCdpGender != null
+                                && safeEquals(
+                                expectedCdpGender,
+                                actualCdpGender
                         )
                 )
         );
 
 
-        // TITLE
-
+        /*
+         * TITLE
+         *
+         * Rule:
+         * Exact pass-through to TitleText
+         */
         String sourceTitle =
                 source.getString(
                         "individual.title"
                 );
 
-        String cdpTitle =
+        String actualCdpTitle =
                 cdp.getString(
-                        "Data.Party.PersonalPartyDetails"
-                                + ".PersonDetail.TitleText"
+                        PERSON_DETAIL_PATH
+                                + "TitleText"
                 );
 
         results.add(
-                compare(
+                exactComparison(
                         "Title",
                         sourceTitle,
-                        cdpTitle
+                        actualCdpTitle
                 )
         );
 
@@ -169,40 +241,77 @@ public class PartyReconciliationValidator {
     }
 
 
-    private FieldComparison compare(
+    private FieldComparison exactComparison(
             String field,
-            String source,
-            String target) {
+            String sourceValue,
+            String actualCdpValue) {
 
         return new FieldComparison(
                 field,
-                source,
-                target,
-                safeEquals(source, target)
+                sourceValue,
+                "Exact pass-through",
+                sourceValue,
+                actualCdpValue,
+                safeEquals(
+                        sourceValue,
+                        actualCdpValue
+                )
         );
     }
 
 
-    private boolean safeEquals(
-            String first,
-            String second) {
+    private String transformDateOfBirth(
+            String sourceDateOfBirth) {
 
-        if (first == null || second == null) {
-            return first == null && second == null;
+        if (sourceDateOfBirth == null
+                || sourceDateOfBirth.isBlank()) {
+
+            return null;
         }
 
-        return first.equals(second);
+        try {
+
+            LocalDate date =
+                    LocalDate.parse(
+                            sourceDateOfBirth,
+                            DateTimeFormatter.ISO_LOCAL_DATE
+                    );
+
+            return date.format(
+                    DateTimeFormatter.BASIC_ISO_DATE
+            );
+
+        } catch (DateTimeParseException exception) {
+
+            /*
+             * Returning null ensures reconciliation fails
+             * rather than silently accepting an invalid date.
+             */
+            return null;
+        }
     }
 
 
-    private boolean equalsIgnoringCase(
-            String first,
-            String second) {
+    private boolean safeEquals(
+            String expected,
+            String actual) {
 
-        if (first == null || second == null) {
-            return first == null && second == null;
+        if (expected == null
+                || actual == null) {
+
+            return expected == null
+                    && actual == null;
         }
 
-        return first.equalsIgnoreCase(second);
+        return expected.equals(actual);
+    }
+
+
+    private String safeDisplayValue(
+            String value) {
+
+        return value == null
+                ? "<null>"
+                : value;
     }
 }
