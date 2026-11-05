@@ -188,7 +188,7 @@ public class CustomerPartySteps {
 
                     .pollInterval(Duration.ofSeconds(5))
 
-                    .atMost(Duration.ofSeconds(300))
+                    .atMost(Duration.ofSeconds(60))
 
                     .until(() -> {
 
