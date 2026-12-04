@@ -19,7 +19,7 @@ import report.XrayUploadXMLReporter;
         features = "src/test/resources/features",
         glue = {"stepDefs", "cucumberUtilities.hooks"},
         monochrome = true,
-        tags = "@runAllTests"
+        tags = "@heartbeat"
 )
 
 public class Runner extends AbstractTestNGCucumberTests {

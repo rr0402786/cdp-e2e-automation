@@ -1,4 +1,4 @@
-@runAllTests
+@heartbeat
 Feature: Customer Party propagation from OCIS to CDP
 
   Scenario: Individual created through Customer API is propagated to CDP

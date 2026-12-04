@@ -41,3 +41,5 @@ Thumbs.db
 *.swp
 *.swo
 ~*
+# CDP heartbeat runtime logs
+heartbeat-logs/
