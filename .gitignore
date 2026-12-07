@@ -2,44 +2,38 @@
 target/
 build/
 
-# Keep Maven wrapper JAR if your project uses it
-!.mvn/wrapper/maven-wrapper.jar
-
-# Logs
+# Runtime logs
 *.log
+heartbeat-logs/
 
-# Test / report output
+# Generated test reports
 test-output/
 allure-results/
 allure-report/
+.allure/
 surefire-reports/
 failsafe-reports/
 
-# IDE - IntelliJ
+# IDE files
 .idea/
 *.iml
 *.iws
 *.ipr
-
-# IDE - Eclipse
-.classpath
-.project
-.settings/
-.factorypath
-.apt_generated/
-.sts4-cache/
-
-# IDE - VS Code
 .vscode/
 
-# OS files
-.DS_Store
-Thumbs.db
+# Local configuration and secrets
+.env
+.env.*
+settings.xml
+*.key
+*.pfx
+*.p12
+*.pem
+secrets/
+certificates/
 
 # Temporary files
 *.tmp
 *.swp
 *.swo
-~*
-# CDP heartbeat runtime logs
-heartbeat-logs/
+*~
